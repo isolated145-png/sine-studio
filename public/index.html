@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SINE STUDIO — 대화에서 시작해 영상으로 완성하다</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#1d1d1f] selection:bg-[#0071e3] selection:text-white">
+
+  <!-- Apple-style Ultra-Thin Translucent Global Nav -->
+  <header class="sticky top-0 z-40 bg-[#161617]/85 backdrop-blur-xl border-b border-white/[0.08]">
+    <div class="max-w-[980px] mx-auto px-5 h-12 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <button type="button" id="logoBtn" class="flex items-center gap-2 text-[#f5f5f7] hover:opacity-80 transition-opacity focus:outline-none">
+        <img src="/images/sini_mascot.png" alt="SINE" class="w-5 h-5 object-contain" />
+        <span class="text-[13px] font-semibold tracking-tight">SINE Studio</span>
+      </button>
+
+      <!-- Desktop 4-Item Nav (Apple 12px clean links) -->
+      <nav aria-label="메인 메뉴" class="hidden md:flex items-center gap-8">
+        <button type="button" data-nav="home" class="nav-link text-[12px] font-normal transition-colors">홈</button>
+        <button type="button" data-nav="about" class="nav-link text-[12px] font-normal transition-colors">소개</button>
+        <button type="button" data-nav="portfolio" class="nav-link text-[12px] font-normal transition-colors">포트폴리오</button>
+        <button type="button" data-nav="contact" class="nav-link text-[12px] font-normal transition-colors">문의</button>
+      </nav>
+
+      <!-- Right subtle CTA / Mobile toggle -->
+      <div class="flex items-center gap-3">
+        <button type="button" data-goto="contact" class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[11px] font-medium transition-colors">
+          문의하기
+        </button>
+        <button type="button" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false" class="md:hidden p-1.5 text-[#f5f5f7]/80 hover:text-white transition-colors">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Full-Width Clean Drawer -->
+    <div id="mobileNav" class="hidden md:hidden bg-[#161617] border-t border-white/10 px-6 py-5 space-y-2">
+      <button type="button" data-nav="home" class="mobile-nav-link block w-full text-left py-2.5 text-xl font-semibold transition-colors">홈</button>
+      <button type="button" data-nav="about" class="mobile-nav-link block w-full text-left py-2.5 text-xl font-semibold transition-colors">소개</button>
+      <button type="button" data-nav="portfolio" class="mobile-nav-link block w-full text-left py-2.5 text-xl font-semibold transition-colors">포트폴리오</button>
+      <button type="button" data-nav="contact" class="mobile-nav-link block w-full text-left py-2.5 text-xl font-semibold transition-colors">문의</button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: 홈 (HOME) ==================== -->
+    <section id="view-home" class="page-view">
+      <!-- Monumental Apple-Style Centered Cinema Hero (Pure Black) -->
+      <div class="bg-black text-[#f5f5f7] pt-12 sm:pt-16 pb-14 sm:pb-20 px-5">
+        <div class="max-w-[980px] mx-auto text-center">
+          <p id="siteHeroEyebrow" class="text-[17px] sm:text-[21px] font-semibold text-[#86868b] mb-3 tracking-tight">SINE 영상제작팀</p>
+          <h1 id="siteHeroTitle" class="display-tight text-[40px] sm:text-[56px] lg:text-[68px] font-bold text-[#f5f5f7] tracking-tight">
+            대화에서 시작해<br />영상으로 완성하다.
+          </h1>
+          <p id="siteHeroSubtitle" class="mt-5 text-[17px] sm:text-[21px] text-[#a1a1a6] max-w-2xl mx-auto leading-relaxed font-normal">
+            카메라를 켜기 전, 딱 한 가지를 먼저 묻습니다.<br class="hidden sm:inline" />
+            “보고 나서 뭐가 기억에 남으면 좋겠어요?”
+          </p>
+
+          <!-- Apple Dual Action Row -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <button type="button" data-goto="about" class="px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[15px] font-medium transition-colors">
+              시니 이야기 보기
+            </button>
+            <button type="button" data-goto="contact" class="px-6 py-3 rounded-full border border-[#2997ff] text-[#2997ff] hover:bg-[#2997ff] hover:text-white text-[15px] font-medium transition-colors">
+              프로젝트 문의하기
+            </button>
+          </div>
+
+          <!-- Open Stage SINI Mascot (No Box, Pure Presence) -->
+          <div class="mt-8 sm:mt-10 flex flex-col items-center">
+            <div class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+              <img id="heroSiniImg" src="/images/sini_mascot.png" alt="시니 조감독" class="w-full h-full object-contain cursor-pointer transition-transform duration-500 hover:scale-[1.03]" />
+            </div>
+            <div class="mt-6 min-h-[54px] flex flex-col items-center justify-center">
+              <p id="endcardQuote" class="text-[21px] sm:text-[24px] font-semibold text-[#f5f5f7] tracking-tight">“오케이, 그 컷이에요.”</p>
+              <p id="endcardSub" class="text-[14px] text-[#86868b] mt-1">고개를 갸웃, 한 박자 쉬고 씩 웃는 시니의 엔드카드.</p>
+            </div>
+            <button type="button" id="playEndcardBtn" class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.1] hover:bg-white/[0.16] text-[#f5f5f7] text-[13px] font-medium transition-colors">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.344-5.891a1.5 1.5 0 000-2.538L6.3 2.841z"/></svg>
+              엔드카드 모션 재생
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pure White Statement Section -->
+      <div class="bg-white py-20 sm:py-28 px-5">
+        <div class="max-w-[820px] mx-auto text-center">
+          <h2 class="heading-tight text-[32px] sm:text-[48px] font-bold text-[#1d1d1f]">
+            북극에서 온<br />일곱 살 조감독 이야기.
+          </h2>
+          <p class="mt-5 text-[17px] sm:text-[21px] text-[#6e6e73] leading-relaxed">
+            첫 촬영을 축하받던 날 쓴 파티 모자 하나를 챙겨 한국 촬영장까지 건너온 곰, 시니.
+            답을 들으면 팀이 같은 장면을 떠올립니다. 그래서 결정도 촬영도 빨라집니다.
+          </p>
+          <button type="button" data-goto="about" class="mt-6 inline-flex items-center gap-1 text-[17px] font-medium text-[#0066cc] hover:underline">
+            시니 스토리 전체 읽기 <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <!-- Apple 2-Column Editorial Tiles -->
+        <div class="max-w-[1120px] mx-auto mt-14 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-[28px] bg-[#f5f5f7] p-9 sm:p-12 flex flex-col justify-between min-h-[300px]">
+            <div>
+              <p class="text-[13px] font-semibold text-[#6e6e73] mb-2">북극의 첫 의뢰</p>
+              <h3 class="heading-tight text-[26px] sm:text-[32px] font-bold text-[#1d1d1f]">
+                “오로라를 좀 따뜻하게<br />찍어주세요.”
+              </h3>
+            </div>
+            <p class="mt-6 text-[15px] sm:text-[17px] text-[#6e6e73] leading-relaxed">
+              바다표범의 첫 의뢰 앞에서 시니는 카메라를 켜기 전에 물었습니다.
+              화면 색이 따뜻해야 할지, 보는 사람 마음이 따뜻해야 할지.
+            </p>
+          </div>
+
+          <div class="rounded-[28px] bg-[#161617] text-[#f5f5f7] p-9 sm:p-12 flex flex-col justify-between min-h-[300px]">
+            <div>
+              <p class="text-[13px] font-semibold text-[#86868b] mb-2">한국에 온 사연</p>
+              <h3 class="heading-tight text-[26px] sm:text-[32px] font-bold text-[#f5f5f7]">
+                “다음엔 현장에서 봬요.”
+              </h3>
+            </div>
+            <p class="mt-6 text-[15px] sm:text-[17px] text-[#a1a1a6] leading-relaxed">
+              화상 미팅 끝에 건넨 인사 한 마디에 다음 주 촬영장으로 정말 곰 한 마리가 왔습니다.
+              여권은 파티 모자에 넣고 왔고, 존댓말은 조금 늦었습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Works (Apple Surface Gray) -->
+      <div class="bg-[#f5f5f7] py-20 sm:py-28 px-5">
+        <div class="max-w-[1120px] mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2 class="heading-tight text-[32px] sm:text-[42px] font-bold text-[#1d1d1f]">질문 하나가 바꾼 장면들.</h2>
+              <p class="text-[17px] text-[#6e6e73] mt-2">고객의 첫 요청과 시니의 질문이 만든 결과물입니다.</p>
+            </div>
+            <button type="button" data-goto="portfolio" class="text-[16px] font-medium text-[#0066cc] hover:underline self-start sm:self-auto">
+              포트폴리오 전체 보기 ›
+            </button>
+          </div>
+          <div id="homePortfolioGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+
+      <!-- Minimal Bottom Callout -->
+      <div class="bg-white py-20 sm:py-28 px-5 text-center">
+        <div class="max-w-[680px] mx-auto">
+          <h2 class="heading-tight text-[30px] sm:text-[42px] font-bold text-[#1d1d1f]">
+            “좀 더 임팩트 있게요”라고<br />말씀하셔도 괜찮습니다.
+          </h2>
+          <p class="mt-4 text-[17px] text-[#6e6e73]">
+            아직 정리되지 않은 생각이라도 편하게 들려주세요. 시니가 꼭 맞는 한 장면을 함께 찾겠습니다.
+          </p>
+          <div class="mt-7">
+            <button type="button" data-goto="contact" class="px-7 py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[15px] font-medium transition-colors">
+              시니와 첫 대화 나누기
+            </button>
+          </div>
+
+          <!-- DB Collection: Company Deck / Guide Lead Capture -->
+          <div class="mt-14 pt-10 border-t border-black/[0.08] max-w-[540px] mx-auto">
+            <p class="text-[14px] font-semibold text-[#1d1d1f]">회사소개서 · 제작 단가 가이드 받아보기</p>
+            <p class="text-[13px] text-[#6e6e73] mt-1">이메일을 남겨주시면 SINE 소개서와 최근 레퍼런스를 보내드립니다.</p>
+            <form id="leadForm" class="mt-4 flex flex-col sm:flex-row gap-2" novalidate>
+              <input id="leadCompany" type="text" placeholder="회사명 (선택)" class="sm:w-36 px-4 py-2.5 rounded-full border border-black/[0.12] bg-[#f5f5f7] focus:bg-white focus:outline-none focus:border-[#0071e3] text-[13px]" />
+              <input id="leadEmail" type="email" required placeholder="이메일 주소 입력" class="flex-1 px-4 py-2.5 rounded-full border border-black/[0.12] bg-[#f5f5f7] focus:bg-white focus:outline-none focus:border-[#0071e3] text-[13px]" />
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-[#1d1d1f] hover:bg-[#333336] text-white text-[13px] font-medium transition-colors shrink-0">
+                소개서 신청
+              </button>
+            </form>
+            <p id="leadFeedback" class="hidden mt-2 text-[12px] font-medium text-[#0066cc]"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 소개 (ABOUT — FULL STORY) ==================== -->
+    <section id="view-about" class="page-view hidden">
+      <!-- Intro Hero + Apple Tech-Spec Style Character Profile -->
+      <div class="bg-white pt-16 sm:pt-24 pb-20 px-5">
+        <div class="max-w-[980px] mx-auto">
+          <div class="text-center max-w-2xl mx-auto">
+            <p class="text-[15px] font-semibold text-[#6e6e73] mb-2">캐릭터 소개</p>
+            <h1 class="display-tight text-[36px] sm:text-[54px] font-bold text-[#1d1d1f]">
+              안녕하세요,<br />신입 조감독 시니입니다.
+            </h1>
+            <p class="mt-4 text-[18px] sm:text-[21px] text-[#6e6e73]">
+              “현장에서 저를 제일 빨리 찾을 수 있거든요.”
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+            <div class="md:col-span-5 flex justify-center">
+              <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-[36px] bg-[#f5f5f7] flex items-center justify-center p-8">
+                <img src="/images/sini_mascot.png" alt="신입 조감독 시니" class="w-full h-full object-contain" />
+              </div>
+            </div>
+
+            <!-- Clean Apple Spec Table -->
+            <div class="md:col-span-7 divide-y divide-black/[0.08] border-y border-black/[0.08]">
+              <div class="py-4 grid grid-cols-3 gap-4 items-baseline">
+                <span class="text-[14px] font-semibold text-[#6e6e73]">나이</span>
+                <span class="col-span-2 text-[17px] font-semibold text-[#1d1d1f]">일곱 살</span>
+              </div>
+              <div class="py-4 grid grid-cols-3 gap-4 items-baseline">
+                <span class="text-[14px] font-semibold text-[#6e6e73]">고향</span>
+                <span class="col-span-2 text-[17px] font-semibold text-[#1d1d1f]">북극</span>
+              </div>
+              <div class="py-4 grid grid-cols-3 gap-4 items-baseline">
+                <span class="text-[14px] font-semibold text-[#6e6e73]">소속</span>
+                <span class="col-span-2 text-[17px] font-semibold text-[#1d1d1f]">SINE 영상제작팀</span>
+              </div>
+              <div class="py-4 grid grid-cols-3 gap-4 items-baseline">
+                <span class="text-[14px] font-semibold text-[#6e6e73]">트레이드마크</span>
+                <span class="col-span-2 text-[17px] font-semibold text-[#1d1d1f]">첫 촬영을 축하받던 날 쓴 파티 모자</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Story Chapters (Apple Dark Cinema Editorial) -->
+      <div class="bg-black text-[#f5f5f7] py-20 sm:py-28 px-5">
+        <div class="max-w-[900px] mx-auto">
+          <div class="text-center mb-10">
+            <h2 class="heading-tight text-[32px] sm:text-[44px] font-bold">오로라를 찍던 곰, 시니 이야기.</h2>
+            <p class="text-[16px] text-[#86868b] mt-2">북극에서 한국 촬영장까지 이어진 네 장의 기록.</p>
+          </div>
+
+          <!-- Apple Segmented Chapter Switcher -->
+          <div class="flex justify-center mb-10">
+            <div class="inline-grid grid-cols-2 sm:grid-cols-4 gap-1 p-1.5 rounded-2xl sm:rounded-full bg-[#1d1d1f] w-full sm:w-auto" role="tablist" aria-label="시니 이야기 챕터">
+              <button type="button" data-chapter="0" class="chapter-tab px-5 py-2 rounded-xl sm:rounded-full text-[13px] font-medium transition-all">01. 첫 의뢰</button>
+              <button type="button" data-chapter="1" class="chapter-tab px-5 py-2 rounded-xl sm:rounded-full text-[13px] font-medium transition-all">02. 대답</button>
+              <button type="button" data-chapter="2" class="chapter-tab px-5 py-2 rounded-xl sm:rounded-full text-[13px] font-medium transition-all">03. 한국행</button>
+              <button type="button" data-chapter="3" class="chapter-tab px-5 py-2 rounded-xl sm:rounded-full text-[13px] font-medium transition-all">04. 특기</button>
+            </div>
+          </div>
+
+          <!-- Clean Editorial Story Canvas -->
+          <div id="chapterCard" class="rounded-[28px] bg-[#161617] p-8 sm:p-14 min-h-[340px] flex flex-col justify-between">
+            <div>
+              <p id="chapEyebrow" class="text-[13px] font-semibold text-[#86868b] mb-3"></p>
+              <h3 id="chapTitle" class="heading-tight text-[28px] sm:text-[40px] font-bold text-[#f5f5f7] mb-5"></h3>
+              <p id="chapLead" class="text-[16px] sm:text-[18px] text-[#a1a1a6] leading-relaxed mb-7"></p>
+              <div id="chapHighlightBox" class="py-5 pl-6 border-l-2 border-[#f5f5f7]/40 mb-6">
+                <p id="chapHighlight" class="text-[20px] sm:text-[24px] font-semibold text-white leading-snug"></p>
+              </div>
+              <p id="chapOutro" class="text-[15px] sm:text-[17px] text-[#86868b]"></p>
+            </div>
+
+            <div class="flex items-center justify-between pt-8 mt-8 border-t border-white/[0.08]">
+              <button type="button" id="prevChapBtn" class="text-[14px] font-medium text-[#2997ff] hover:underline disabled:opacity-30 disabled:no-underline disabled:cursor-not-allowed">
+                ‹ 이전 이야기
+              </button>
+              <span id="chapCounter" class="text-[12px] font-medium text-[#86868b] tabular-nums">01 / 04</span>
+              <button type="button" id="nextChapBtn" class="text-[14px] font-medium text-[#2997ff] hover:underline disabled:opacity-30 disabled:no-underline disabled:cursor-not-allowed">
+                다음 이야기 ›
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo Anatomy (Apple Feature Picker Style) -->
+      <div class="bg-[#f5f5f7] py-20 sm:py-28 px-5">
+        <div class="max-w-[980px] mx-auto">
+          <div class="mb-12">
+            <p class="text-[14px] font-semibold text-[#6e6e73] mb-2">로고와 영상 엔딩</p>
+            <h2 class="heading-tight text-[32px] sm:text-[44px] font-bold text-[#1d1d1f]">고개를 갸웃, 입꼬리는 씩.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div class="md:col-span-5 divide-y divide-black/[0.08]" id="logoPartList">
+              <button type="button" data-part="head" class="logo-part-btn w-full text-left py-5 px-4 rounded-2xl transition-colors">
+                <span class="block text-[18px] font-bold text-[#1d1d1f]">고개</span>
+                <span class="block text-[14px] text-[#6e6e73] mt-1">고객이 전하고 싶은 이야기를 듣는 순간</span>
+              </button>
+              <button type="button" data-part="hat" class="logo-part-btn w-full text-left py-5 px-4 rounded-2xl transition-colors">
+                <span class="block text-[18px] font-bold text-[#1d1d1f]">파티 모자</span>
+                <span class="block text-[14px] text-[#6e6e73] mt-1">첫 촬영을 마친 날 받은 작은 축하</span>
+              </button>
+              <button type="button" data-part="smile" class="logo-part-btn w-full text-left py-5 px-4 rounded-2xl transition-colors">
+                <span class="block text-[18px] font-bold text-[#1d1d1f]">입꼬리</span>
+                <span class="block text-[14px] text-[#6e6e73] mt-1">서로 통했을 때 웃는 입선에 숨어 있는 SINE</span>
+              </button>
+            </div>
+
+            <div class="md:col-span-7">
+              <div class="rounded-[28px] bg-white p-10 sm:p-14 text-center">
+                <p id="logoBadge" class="text-[13px] font-semibold text-[#6e6e73] mb-6">고개 · 경청의 순간</p>
+                <div class="flex justify-center py-2">
+                  <img id="aboutLogoImg" src="/images/sini_mascot.png" alt="SINE 로고" class="w-48 h-48 sm:w-56 sm:h-56 object-contain transition-transform duration-500" />
+                </div>
+                <p id="logoDetailText" class="text-[18px] sm:text-[20px] font-semibold text-[#1d1d1f] mt-6 max-w-md mx-auto leading-snug">
+                  시니가 고개를 살짝 기울입니다.
+                </p>
+                <p class="text-[13px] text-[#6e6e73] mt-2">대화에서 시작해 영상으로 완성하다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How We Work (Clean Typographic Grid, Zero Clutter) -->
+      <div class="bg-white py-20 sm:py-28 px-5">
+        <div class="max-w-[980px] mx-auto">
+          <h2 class="heading-tight text-[30px] sm:text-[40px] font-bold text-[#1d1d1f] mb-12">SINE이 영상을 만드는 네 번의 호흡.</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="pt-5 border-t border-black/[0.12]">
+              <p class="text-[13px] font-semibold text-[#6e6e73] mb-2">01</p>
+              <h3 class="text-[19px] font-bold text-[#1d1d1f] mb-2">고개 갸웃하기</h3>
+              <p class="text-[14px] text-[#6e6e73] leading-relaxed">레퍼런스보다 먼저, 영상을 볼 사람이 어떤 마음을 느끼길 바라는지 묻습니다.</p>
+            </div>
+            <div class="pt-5 border-t border-black/[0.12]">
+              <p class="text-[13px] font-semibold text-[#6e6e73] mb-2">02</p>
+              <h3 class="text-[19px] font-bold text-[#1d1d1f] mb-2">같은 장면 떠올리기</h3>
+              <p class="text-[14px] text-[#6e6e73] leading-relaxed">고객과 팀 머릿속에 똑같은 한 컷이 그려질 때 비로소 콘티를 엽니다.</p>
+            </div>
+            <div class="pt-5 border-t border-black/[0.12]">
+              <p class="text-[13px] font-semibold text-[#6e6e73] mb-2">03</p>
+              <h3 class="text-[19px] font-bold text-[#1d1d1f] mb-2">파티 모자 쓰고 현장으로</h3>
+              <p class="text-[14px] text-[#6e6e73] leading-relaxed">방향이 선명하니 현장의 판단이 빠르고, 불필요한 재촬영이 줄어듭니다.</p>
+            </div>
+            <div class="pt-5 border-t border-[#1d1d1f]">
+              <p class="text-[13px] font-semibold text-[#1d1d1f] mb-2">04</p>
+              <h3 class="text-[19px] font-bold text-[#1d1d1f] mb-2">“오케이, 그 컷이에요.”</h3>
+              <p class="text-[14px] text-[#6e6e73] leading-relaxed">시니의 입꼬리가 씩 올라가는 순간, 엔드카드와 함께 완성본을 건넵니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: 포트폴리오 (PORTFOLIO) ==================== -->
+    <section id="view-portfolio" class="page-view hidden">
+      <div class="bg-white pt-16 sm:pt-24 pb-10 px-5">
+        <div class="max-w-[1120px] mx-auto text-center">
+          <h1 class="display-tight text-[36px] sm:text-[54px] font-bold text-[#1d1d1f]">질문 하나가 바꾼 장면들.</h1>
+          <p class="mt-4 text-[17px] sm:text-[20px] text-[#6e6e73] max-w-2xl mx-auto leading-relaxed">
+            완성된 결과물만 보여주지 않습니다. 고객의 첫 요청에서 시니가 어떤 질문을 던졌고,
+            그 대화가 어떻게 한 편의 영상이 되었는지 함께 기록합니다.
+          </p>
+          <p class="mt-3 text-[13px] text-[#86868b]">
+            첫 번째 작품은 시니 스토리 원작이며, 나머지 2편은 홈페이지 기획용 샘플입니다.
+          </p>
+
+          <div class="mt-5">
+            <button type="button" id="openAdminFromPortfolio" class="text-[13px] font-medium text-[#0066cc] hover:underline">
+              관리자 모드로 포트폴리오 편집 ›
+            </button>
+          </div>
+
+          <!-- Apple Segmented Filter -->
+          <div class="mt-7 flex justify-center">
+            <div class="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-full bg-[#f5f5f7]" id="portfolioFilters">
+              <button type="button" data-filter="all" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium transition-all">전체</button>
+              <button type="button" data-filter="origin" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium transition-all">시니의 첫 컷</button>
+              <button type="button" data-filter="brand" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium transition-all">브랜드 필름</button>
+              <button type="button" data-filter="product" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium transition-all">제품 필름</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[#f5f5f7] py-14 sm:py-20 px-5">
+        <div class="max-w-[1120px] mx-auto">
+          <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 문의 (CONTACT & LOCATION) ==================== -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="bg-white pt-16 sm:pt-24 pb-12 px-5 text-center">
+        <div class="max-w-[740px] mx-auto">
+          <h1 class="display-tight text-[36px] sm:text-[54px] font-bold text-[#1d1d1f]">시니와 첫 대화 나누기.</h1>
+          <p class="mt-4 text-[17px] sm:text-[20px] text-[#6e6e73] leading-relaxed">
+            기획서가 아직 없어도 괜찮습니다. 편하게 말을 걸어주시면 시니와 팀이 함께 장면을 찾아드립니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-[#f5f5f7] py-14 sm:py-20 px-5">
+        <div class="max-w-[980px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Clean Apple Concierge Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-[28px] p-7 sm:p-10">
+              <div class="flex items-start gap-4 pb-6 mb-7 border-b border-black/[0.08]">
+                <img src="/images/sini_mascot.png" alt="시니" class="w-11 h-11 object-contain shrink-0 mt-0.5" />
+                <div>
+                  <p class="text-[12px] font-semibold text-[#6e6e73]">시니의 첫 번째 질문</p>
+                  <p class="text-[17px] font-bold text-[#1d1d1f] mt-0.5">“보고 나서 뭐가 기억에 남으면 좋겠어요?”</p>
+                  <div class="flex flex-wrap gap-2 mt-3" id="promptChips">
+                    <button type="button" data-chip="우리 브랜드의 진심이 따뜻하게 전해졌으면 좋겠어요." class="chip-btn text-[12px] px-3.5 py-1.5 rounded-full bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#1d1d1f] hover:text-white transition-colors">
+                      브랜드의 진심
+                    </button>
+                    <button type="button" data-chip="제품을 한 번 꼭 써보고 싶다는 호기심이 남으면 좋겠어요." class="chip-btn text-[12px] px-3.5 py-1.5 rounded-full bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#1d1d1f] hover:text-white transition-colors">
+                      제품 호기심
+                    </button>
+                    <button type="button" data-chip="우리 팀과 함께 일해보고 싶다는 신뢰감이 들면 좋겠어요." class="chip-btn text-[12px] px-3.5 py-1.5 rounded-full bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#1d1d1f] hover:text-white transition-colors">
+                      팀의 신뢰감
+                    </button>
+                    <button type="button" data-chip="짧지만 한 번 보면 잊히지 않는 한 컷이 남으면 좋겠어요." class="chip-btn text-[12px] px-3.5 py-1.5 rounded-full bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#1d1d1f] hover:text-white transition-colors">
+                      잊히지 않는 한 컷
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="contactForm" class="space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inputName" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">성함 / 담당자명 *</label>
+                    <input id="inputName" type="text" required placeholder="김시니 매니저" class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-[14px]" />
+                  </div>
+                  <div>
+                    <label for="inputCompany" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">회사 / 브랜드명</label>
+                    <input id="inputCompany" type="text" placeholder="오로라 컴퍼니" class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-[14px]" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inputContact" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">이메일 또는 연락처 *</label>
+                    <input id="inputContact" type="text" required placeholder="hello@company.com" class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-[14px]" />
+                  </div>
+                  <div>
+                    <label for="inputType" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">희망 영상 유형</label>
+                    <select id="inputType" class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-[14px]">
+                      <option value="브랜드 필름">브랜드 필름</option>
+                      <option value="제품·서비스 소개 영상">제품·서비스 소개 영상</option>
+                      <option value="채용·조직문화 영상">채용·조직문화 영상</option>
+                      <option value="SNS 숏폼·캠페인">SNS 숏폼·캠페인</option>
+                      <option value="아직 정해지지 않음 (상담 희망)">아직 정해지지 않음 (상담 희망)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="refWorkWrapper" class="hidden">
+                  <label for="inputRefWork" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">참고 선택한 포트폴리오</label>
+                  <div class="flex items-center gap-2">
+                    <input id="inputRefWork" type="text" readonly class="w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] text-[#1d1d1f] text-[14px] font-medium" />
+                    <button type="button" id="clearRefWorkBtn" class="px-3.5 py-2.5 rounded-xl bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[12px] font-semibold text-[#6e6e73] transition-colors">해제</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="inputBudget" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">예상 예산 범위</label>
+                    <select id="inputBudget" class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] text-[14px]">
+                      <option value="미정 (상담 후 결정)">미정 (상담 후 결정)</option>
+                      <option value="500만 원 미만">500만 원 미만</option>
+                      <option value="500만 ~ 1,500만 원">500만 ~ 1,500만 원</option>
+                      <option value="1,500만 ~ 3,000만 원">1,500만 ~ 3,000만 원</option>
+                      <option value="3,000만 원 이상">3,000만 원 이상</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="inputTimeline" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">희망 공개 일정</label>
+                    <input id="inputTimeline" type="text" placeholder="예: 다음 달 말, 2분기 내" class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] text-[14px]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="inputMessage" class="block text-[12px] font-semibold text-[#6e6e73] mb-1.5">전하고 싶은 이야기 *</label>
+                  <textarea id="inputMessage" rows="4" required placeholder="보고 나서 어떤 마음이 남았으면 좋겠는지, 희망 일정이나 예산이 있다면 함께 적어주세요." class="w-full px-4 py-3 rounded-xl border border-black/[0.12] bg-white focus:outline-none focus:border-[#0071e3] focus:ring-2 focus:ring-[#0071e3]/20 text-[14px] leading-relaxed"></textarea>
+                </div>
+
+                <label class="flex items-center gap-2.5 text-[12px] text-[#6e6e73] cursor-pointer select-none">
+                  <input id="inputConsent" type="checkbox" class="w-4 h-4 rounded border-black/20 accent-[#0071e3]" />
+                  <span>(선택) SINE 새 포트폴리오 및 제작 가이드 소식 수신에 동의합니다.</span>
+                </label>
+
+                <p id="formError" class="hidden text-[13px] font-medium text-[#d70015]"></p>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium text-[15px] transition-colors">
+                  시니에게 대화 보내기
+                </button>
+              </form>
+
+              <!-- Submitted Confirmation -->
+              <div id="formSuccess" class="hidden text-center py-8 space-y-4">
+                <img src="/images/sini_mascot.png" alt="웃는 시니" class="w-20 h-20 object-contain mx-auto" />
+                <h3 class="text-[24px] font-bold text-[#1d1d1f]">“오케이, 메모했어요.”</h3>
+                <p class="text-[15px] text-[#6e6e73] max-w-md mx-auto leading-relaxed">
+                  파티 모자 챙겨서 1영업일 안에 연락드릴게요. 아래 내용으로 첫 대화 노트가 정리되었습니다.
+                </p>
+                <div id="submittedSummary" class="text-left bg-[#f5f5f7] rounded-2xl p-5 text-[14px] space-y-1.5"></div>
+                <button type="button" id="resetFormBtn" class="px-6 py-2.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-[14px] font-medium transition-colors">
+                  새 문의 작성하기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Minimal Studio Info & Directions -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-white rounded-[28px] p-7 sm:p-8 space-y-6">
+              <div>
+                <h2 class="text-[22px] font-bold text-[#1d1d1f]">오시는 길 & 연락처</h2>
+                <p class="text-[13px] text-[#6e6e73] mt-1">실제 스튜디오 주소와 연락처로 교체해 사용하세요.</p>
+              </div>
+
+              <div class="divide-y divide-black/[0.08] text-[14px]">
+                <div class="py-4">
+                  <p class="text-[12px] font-semibold text-[#6e6e73] mb-1">스튜디오</p>
+                  <p id="siteStudioName" class="font-semibold text-[#1d1d1f]">SINE STUDIO (주소 입력 예정)</p>
+                  <p id="siteStudioAddress" class="text-[13px] text-[#6e6e73] mt-0.5">예: 서울특별시 성동구 / 마포구 스튜디오</p>
+                </div>
+
+                <div class="py-4 flex items-center justify-between gap-3">
+                  <div>
+                    <p class="text-[12px] font-semibold text-[#6e6e73] mb-1">이메일</p>
+                    <p id="studioEmail" class="font-semibold text-[#1d1d1f]">hello@sinestudio.kr</p>
+                  </div>
+                  <button type="button" id="copyEmailBtn" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[12px] font-medium text-[#1d1d1f] transition-colors">
+                    복사
+                  </button>
+                </div>
+
+                <div class="py-4">
+                  <p class="text-[12px] font-semibold text-[#6e6e73] mb-1">운영 시간</p>
+                  <p id="siteStudioHours" class="font-semibold text-[#1d1d1f]">평일 10:00 – 19:00</p>
+                  <p class="text-[13px] text-[#6e6e73] mt-0.5">촬영 현장 출동 시 메일 답변이 가장 빠릅니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-[28px] bg-[#161617] text-[#f5f5f7] p-7 sm:p-8">
+              <p class="text-[19px] font-semibold mb-2">“다음엔 현장에서 봬요.”</p>
+              <p class="text-[14px] text-[#a1a1a6] leading-relaxed">
+                화상 미팅 끝에 그 말씀을 하시면, 시니가 파티 모자를 쓰고 정말 문 앞에서 기다립니다.
+                편한 커피 한 잔과 함께 오프라인 미팅도 환영합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Apple-Style Footer -->
+  <footer class="bg-[#f5f5f7] text-[#6e6e73] border-t border-black/[0.08]">
+    <div class="max-w-[980px] mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px]">
+      <div class="flex items-center gap-2.5">
+        <span class="font-semibold text-[#1d1d1f]">SINE Studio</span>
+        <span>·</span>
+        <span>대화에서 시작해 영상으로 완성하다.</span>
+      </div>
+      <div class="flex flex-wrap gap-5">
+        <button type="button" data-goto="home" class="hover:text-[#1d1d1f] transition-colors">홈</button>
+        <button type="button" data-goto="about" class="hover:text-[#1d1d1f] transition-colors">소개</button>
+        <button type="button" data-goto="portfolio" class="hover:text-[#1d1d1f] transition-colors">포트폴리오</button>
+        <button type="button" data-goto="contact" class="hover:text-[#1d1d1f] transition-colors">문의</button>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" id="openAdminBtn" class="text-[#6e6e73] hover:text-[#1d1d1f] font-medium transition-colors">관리자</button>
+        <p class="text-[#86868b]">© SINE Studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Apple-Style Clean Modal -->
+  <div id="workModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-[28px] max-w-[680px] w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="modalImg" src="" alt="작품 스틸컷" class="w-full h-60 sm:h-80 object-cover" />
+        <button type="button" id="closeModalBtn" aria-label="닫기" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center text-sm transition-colors">
+          ✕
+        </button>
+      </div>
+      <div class="p-7 sm:p-10 space-y-6">
+        <div>
+          <p id="modalBadge" class="text-[12px] font-semibold text-[#6e6e73] mb-1"></p>
+          <h3 id="modalTitle" class="heading-tight text-[26px] sm:text-[32px] font-bold text-[#1d1d1f]"></h3>
+          <p id="modalClient" class="text-[14px] text-[#6e6e73] mt-1"></p>
+        </div>
+
+        <div class="divide-y divide-black/[0.08] border-y border-black/[0.08]">
+          <div class="py-4">
+            <p class="text-[12px] font-semibold text-[#6e6e73] mb-1">고객의 첫 요청</p>
+            <p id="modalRequest" class="text-[16px] font-semibold text-[#1d1d1f]"></p>
+          </div>
+          <div class="py-4">
+            <p class="text-[12px] font-semibold text-[#0066cc] mb-1">시니의 한 질문</p>
+            <p id="modalQuestion" class="text-[17px] font-bold text-[#1d1d1f]"></p>
+          </div>
+          <div class="py-4">
+            <p class="text-[12px] font-semibold text-[#6e6e73] mb-1">완성된 장면</p>
+            <p id="modalResult" class="text-[15px] text-[#424245] leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-3">
+          <button type="button" id="modalCloseSecondary" class="px-5 py-2.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-[14px] font-medium transition-colors">
+            닫기
+          </button>
+          <button type="button" id="modalInquireBtn" class="px-6 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[14px] font-medium transition-colors">
+            이런 결의 영상 문의하기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin CMS Modal (Portfolio CRUD + Inquiries + JSON Sync) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#f5f5f7] rounded-[28px] max-w-[900px] w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <!-- Header -->
+      <div class="bg-white px-6 sm:px-8 py-5 border-b border-black/[0.08] flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-[20px] font-bold text-[#1d1d1f] tracking-tight">SINE Studio 관리자</h3>
+          <p class="text-[12px] text-[#6e6e73] mt-0.5">포트폴리오 추가·수정·삭제 및 접수된 문의를 관리합니다.</p>
+        </div>
+        <button type="button" id="closeAdminBtn" aria-label="관리자 닫기" class="w-9 h-9 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] flex items-center justify-center text-sm transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Tabs + Data Actions -->
+      <div class="bg-white px-6 sm:px-8 py-3 border-b border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full bg-[#f5f5f7]">
+          <button type="button" data-admin-tab="dashboard" class="admin-tab-btn px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all">대시보드 · DB</button>
+          <button type="button" data-admin-tab="works" class="admin-tab-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all">포트폴리오</button>
+          <button type="button" data-admin-tab="inquiries" class="admin-tab-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all">문의 CRM (<span id="adminInqCount">0</span>)</button>
+          <button type="button" data-admin-tab="settings" class="admin-tab-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all">사이트 문구</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="exportJsonBtn" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[12px] font-medium text-[#1d1d1f] transition-colors">
+            JSON 백업
+          </button>
+          <label class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[12px] font-medium text-[#1d1d1f] cursor-pointer transition-colors">
+            JSON 불러오기
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-8 overflow-y-auto flex-1 space-y-6">
+        <!-- Tab 0: Dashboard & Collected DB -->
+        <div id="adminDashboardPanel" class="space-y-6">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#6e6e73]">페이지 조회</p>
+              <p id="statViews" class="text-[26px] font-bold text-[#1d1d1f] mt-1 tabular-nums">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#6e6e73]">작품 클릭</p>
+              <p id="statWorkClicks" class="text-[26px] font-bold text-[#1d1d1f] mt-1 tabular-nums">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#6e6e73]">접수된 문의</p>
+              <p id="statInquiries" class="text-[26px] font-bold text-[#0071e3] mt-1 tabular-nums">0</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4">
+              <p class="text-[11px] font-semibold text-[#6e6e73]">수집된 이메일 리드</p>
+              <p id="statLeads" class="text-[26px] font-bold text-[#1d1d1f] mt-1 tabular-nums">0</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[14px] font-bold text-[#1d1d1f]">수집된 고객 DB 엑셀(CSV) 내보내기</p>
+              <p class="text-[12px] text-[#6e6e73] mt-0.5">한글이 깨지지 않는 UTF-8 BOM CSV 파일로 내려받습니다.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="exportInquiriesCsvBtn" class="px-4 py-2 rounded-full bg-[#1d1d1f] hover:bg-[#333336] text-white text-[12px] font-medium transition-colors">
+                문의 DB CSV
+              </button>
+              <button type="button" id="exportLeadsCsvBtn" class="px-4 py-2 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium transition-colors">
+                이메일 리드 CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-[12px] font-semibold text-[#6e6e73] px-1">수집된 이메일 리드 (<span id="adminLeadsCount">0</span>)</p>
+            <div id="adminLeadsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Tab 1: Portfolio Manager -->
+        <div id="adminWorksPanel" class="space-y-6">
+          <!-- Add / Edit Form -->
+          <form id="adminWorkForm" class="bg-white rounded-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="adminFormHeading" class="text-[16px] font-bold text-[#1d1d1f]">새 포트폴리오 추가</h4>
+              <button type="button" id="cancelEditWorkBtn" class="hidden text-[12px] font-medium text-[#6e6e73] hover:text-[#1d1d1f]">수정 취소</button>
+            </div>
+            <input type="hidden" id="editWorkId" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="adminTitle" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">작품 제목 *</label>
+                <input id="adminTitle" type="text" required placeholder="예: 새벽을 여는 작업실" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] focus:outline-none focus:border-[#0071e3]" />
+              </div>
+              <div>
+                <label for="adminCategory" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">카테고리</label>
+                <select id="adminCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] bg-white focus:outline-none focus:border-[#0071e3]">
+                  <option value="brand">브랜드 필름</option>
+                  <option value="product">제품 필름</option>
+                  <option value="origin">시니의 첫 컷</option>
+                </select>
+              </div>
+              <div>
+                <label for="adminCategoryLabel" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">표시 라벨 (길이 등)</label>
+                <input id="adminCategoryLabel" type="text" placeholder="예: 브랜드 필름 · 60초" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] focus:outline-none focus:border-[#0071e3]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="adminClient" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">클라이언트명</label>
+                <input id="adminClient" type="text" placeholder="예: 스튜디오 오로라" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] focus:outline-none focus:border-[#0071e3]" />
+              </div>
+              <div>
+                <label for="adminImageFile" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">대표 스틸컷 업로드 (선택)</label>
+                <input id="adminImageFile" type="file" accept="image/*" class="w-full text-[12px] text-[#6e6e73] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-[#f5f5f7] file:text-[#1d1d1f] file:font-medium hover:file:bg-[#e8e8ed]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="adminRequest" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">고객의 첫 요청</label>
+                <input id="adminRequest" type="text" placeholder="예: “우리 팀의 진정성을 담아주세요.”" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] focus:outline-none focus:border-[#0071e3]" />
+              </div>
+              <div>
+                <label for="adminQuestion" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">시니의 한 질문</label>
+                <input id="adminQuestion" type="text" placeholder="예: “보고 나서 뭐가 기억에 남으면 좋겠어요?”" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] focus:outline-none focus:border-[#0071e3]" />
+              </div>
+            </div>
+
+            <div>
+              <label for="adminResult" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">완성된 장면 설명</label>
+              <textarea id="adminResult" rows="2" placeholder="어떤 장면으로 완성했는지 간단히 적어주세요." class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px] focus:outline-none focus:border-[#0071e3]"></textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" id="adminSaveWorkBtn" class="px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition-colors">
+                포트폴리오 등록하기
+              </button>
+            </div>
+          </form>
+
+          <!-- Works List -->
+          <div class="space-y-2.5">
+            <p class="text-[12px] font-semibold text-[#6e6e73] px-1">등록된 포트폴리오 (<span id="adminWorksCount">0</span>)</p>
+            <div id="adminWorksList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Inquiries Inbox -->
+        <div id="adminInquiriesPanel" class="hidden space-y-3">
+          <div id="adminInquiriesList" class="space-y-3"></div>
+        </div>
+
+        <!-- Tab 3: Live Site Copy & Settings Editor -->
+        <div id="adminSettingsPanel" class="hidden">
+          <form id="adminSettingsForm" class="bg-white rounded-2xl p-6 space-y-4">
+            <div>
+              <h4 class="text-[16px] font-bold text-[#1d1d1f]">홈페이지 문구 · 연락처 바로 수정</h4>
+              <p class="text-[12px] text-[#6e6e73] mt-0.5">저장하면 코드 수정 없이 화면에 즉시 반영됩니다.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="setHeroEyebrow" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">상단 소제목</label>
+                <input id="setHeroEyebrow" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]" />
+              </div>
+              <div>
+                <label for="setStudioEmail" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">대표 이메일</label>
+                <input id="setStudioEmail" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]" />
+              </div>
+            </div>
+            <div>
+              <label for="setHeroTitle" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">히어로 메인 제목 (줄바꿈 가능)</label>
+              <textarea id="setHeroTitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]"></textarea>
+            </div>
+            <div>
+              <label for="setHeroSubtitle" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">히어로 부제목 (줄바꿈 가능)</label>
+              <textarea id="setHeroSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]"></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="setStudioName" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">스튜디오명</label>
+                <input id="setStudioName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]" />
+              </div>
+              <div>
+                <label for="setStudioAddress" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">주소</label>
+                <input id="setStudioAddress" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]" />
+              </div>
+              <div>
+                <label for="setStudioHours" class="block text-[11px] font-semibold text-[#6e6e73] mb-1">운영 시간</label>
+                <input id="setStudioHours" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-black/[0.12] text-[13px]" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[13px] font-medium transition-colors">
+                문구 저장 및 즉시 반영
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1d1d1f] text-white text-[13px] font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
