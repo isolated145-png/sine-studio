@@ -1,11 +1,10 @@
 {
-  "name": "sine-studio-app",
-  "version": "2.0.0",
-  "description": "SINE STUDIO 홈페이지 (모듈형 프론트엔드 + Express & SQLite DB 수집 백엔드)",
+  "name": "sine-studio-v3",
+  "version": "3.0.0",
+  "description": "SINE STUDIO 프리미엄 기업 홍보 홈페이지 + 노코드 디자인/폰트/배경/DB 수집 풀스택",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

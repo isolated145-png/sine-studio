@@ -1,66 +1,102 @@
 :root {
-  --apple-bg: #ffffff;
-  --apple-surface: #f5f5f7;
-  --apple-dark: #000000;
-  --apple-dark-surface: #161617;
-  --apple-ink: #1d1d1f;
-  --apple-secondary: #6e6e73;
-  --apple-dark-secondary: #86868b;
-  --apple-blue: #0071e3;
-  --apple-blue-hover: #0077ed;
-}
+      --site-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --brand-accent: #0071e3;
+      --hero-overlay: 0.52;
+    }
 
-html {
-  scroll-behavior: smooth;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--site-font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-body {
-  background-color: var(--apple-bg);
-  color: var(--apple-ink);
-  overflow-x: hidden;
-  word-break: keep-all;
-  letter-spacing: -0.016em;
-}
+    body {
+      font-family: var(--site-font);
+      background-color: #ffffff;
+      color: #1d1d1f;
+      overflow-x: hidden;
+      word-break: keep-all;
+      letter-spacing: -0.018em;
+    }
 
-.display-tight {
-  letter-spacing: -0.036em;
-  line-height: 1.08;
-}
+    .display-tight {
+      letter-spacing: -0.038em;
+      line-height: 1.08;
+    }
 
-.heading-tight {
-  letter-spacing: -0.028em;
-  line-height: 1.16;
-}
+    .heading-tight {
+      letter-spacing: -0.028em;
+      line-height: 1.16;
+    }
 
-@keyframes siniEndcard {
-  0%   { transform: rotate(0deg) scale(1) translateY(0); }
-  24%  { transform: rotate(-10deg) scale(1.02) translateY(-4px); }
-  50%  { transform: rotate(-10deg) scale(1.02) translateY(-4px); }
-  70%  { transform: rotate(2.5deg) scale(1.06) translateY(-6px); }
-  86%  { transform: rotate(-1deg) scale(1.02) translateY(-2px); }
-  100% { transform: rotate(0deg) scale(1) translateY(0); }
-}
+    .accent-bg {
+      background-color: var(--brand-accent);
+    }
+    .accent-bg:hover {
+      filter: brightness(1.08);
+    }
+    .accent-text {
+      color: var(--brand-accent);
+    }
+    .accent-border {
+      border-color: var(--brand-accent);
+    }
 
-.sini-animate {
-  animation: siniEndcard 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+    /* Hero cinematic background with dynamic overlay */
+    .hero-stage {
+      position: relative;
+      background-color: #05080f;
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 15, var(--hero-overlay)) 0%, rgba(5, 8, 15, calc(var(--hero-overlay) + 0.25)) 100%);
+      pointer-events: none;
+    }
 
-@keyframes viewFade {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+    .story-stage {
+      position: relative;
+      background-color: #080b12;
+      background-size: cover;
+      background-position: center;
+    }
+    .story-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 11, 18, 0.78);
+      pointer-events: none;
+    }
 
-.view-enter {
-  animation: viewFade 0.36s cubic-bezier(0.25, 0.1, 0.25, 1) both;
-}
+    @keyframes siniEndcard {
+      0%   { transform: rotate(0deg) scale(1) translateY(0); }
+      24%  { transform: rotate(-10deg) scale(1.03) translateY(-4px); }
+      50%  { transform: rotate(-10deg) scale(1.03) translateY(-4px); }
+      70%  { transform: rotate(2.5deg) scale(1.07) translateY(-7px); }
+      86%  { transform: rotate(-1deg) scale(1.02) translateY(-2px); }
+      100% { transform: rotate(0deg) scale(1) translateY(0); }
+    }
 
-.apple-media-zoom {
-  transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
+    .sini-animate {
+      animation: siniEndcard 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-.group:hover .apple-media-zoom {
-  transform: scale(1.03);
-}
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-enter {
+      animation: viewFade 0.36s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    }
+
+    .cinema-zoom {
+      transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .group:hover .cinema-zoom {
+      transform: scale(1.04);
+    }
